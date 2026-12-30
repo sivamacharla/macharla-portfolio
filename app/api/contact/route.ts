@@ -1,7 +1,10 @@
 import { site } from '@/content/site';
 import { validateContact } from '@/lib/contact';
+import { rateLimiter } from '@/lib/rate-limit';
 
 const fail = (status: number, error: string, extra?: object) => Response.json({ error, ...extra }, { status });
+
+const allow = rateLimiter({ max: 5, windowMs: 10 * 60_000 });
 
 /** Sends the contact form through Resend. Without RESEND_API_KEY the form never calls this route. */
 export async function POST(request: Request) {
@@ -29,8 +32,12 @@ export async function POST(request: Request) {
   const { data, errors } = validateContact(input);
   if (Object.keys(errors).length) return fail(400, 'Check the marked fields.', { errors });
 
+  // Vercel sets this header itself, so a visitor cannot choose the address.
+  const visitor = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  if (!allow(visitor)) return fail(429, 'Too many messages. Try again in a few minutes.');
+
   try {
-    const response = await fetch('https://api.resend.com/emails', {
+    const response = await fetch(process.env.RESEND_API_URL || 'https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({

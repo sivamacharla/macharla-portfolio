@@ -1,15 +1,18 @@
-import { ArrowRight, Download } from 'lucide-react';
+import { Check, ChevronRight, Download, Mail } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ContactForm } from '@/components/contact-form';
 import { GitHubIcon, LinkedInIcon } from '@/components/icons';
-import { Mark } from '@/components/mark';
 import { Section } from '@/components/section';
+import { Technologies } from '@/components/technologies';
+import { Walkthrough } from '@/components/walkthrough';
 import { experience } from '@/content/experience';
 import { findProject, projects } from '@/content/projects';
+import type { Project } from '@/content/projects/types';
 import { education, site } from '@/content/site';
 import { skills } from '@/content/skills';
+import { technologies } from '@/content/technologies';
 import { siteUrl } from '@/lib/site-url';
 
 export const metadata: Metadata = { alternates: { canonical: '/' }, openGraph: { url: '/' } };
@@ -19,7 +22,7 @@ const person = {
   '@type': 'Person',
   name: site.name,
   url: siteUrl,
-  jobTitle: ['AI Engineer', 'Software Engineer'],
+  jobTitle: ['AI Engineer', 'Full-Stack Software Engineer'],
   description: site.description,
   worksFor: { '@type': 'Organization', name: experience[0]?.company },
   alumniOf: education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.school })),
@@ -30,71 +33,106 @@ const person = {
 
 function Hero() {
   return (
-    <section aria-labelledby="name" className="shell pt-12 pb-16 md:pt-20 md:pb-24">
-      <div className="flex items-end justify-between gap-10">
-        <h1 id="name" className="display text-[clamp(3.1rem,11.6vw,9.25rem)] leading-[0.9]">
-          Macharla <br />Vimjam
-        </h1>
-        <Mark draw className="mb-3 hidden w-[17%] shrink-0 lg:block" />
-      </div>
-      <div className="mt-10 grid gap-8 md:mt-14 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
-        <p className="text-xl leading-snug font-semibold">AI Engineer &amp;<br className="hidden lg:block" /> Software Engineer</p>
-        <div>
-          <p className="max-w-[42rem] font-serif text-[1.3rem] leading-normal text-pretty md:text-2xl">{site.intro}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#projects" className="button button-solid">View projects</a>
-            <a href={site.resume} download className="button"><Download className="size-4" aria-hidden="true" />Download resume</a>
-            <span className="flex gap-3">
-              <a href={site.github} className="flex min-h-11 items-center gap-2 px-2 font-medium hover:text-accent"><GitHubIcon />GitHub</a>
-              <a href={site.linkedin} className="flex min-h-11 items-center gap-2 px-2 font-medium hover:text-accent"><LinkedInIcon />LinkedIn</a>
-            </span>
-          </div>
+    <div className="shell grid gap-x-16 gap-y-10 pt-9 pb-12 md:pt-12 lg:grid-cols-[minmax(0,1fr)_30rem] lg:pb-10">
+      <section aria-labelledby="name">
+        <h1 id="name" className="display text-[clamp(2.1rem,4.6vw,3.4rem)] leading-[1.05]">Hey, I’m Macharla&nbsp;Vimjam.</h1>
+        <div className="mt-5 max-w-[37rem] space-y-3.5 font-serif text-[1.125rem] leading-[1.55] text-pretty md:text-[1.2rem]">
+          {site.intro.map((text) => <p key={text}>{text}</p>)}
         </div>
+        <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3">
+          <a href="#projects" className="button button-solid">View my work</a>
+          <a href={site.resume} download className="button"><Download className="size-4" aria-hidden="true" />Download resume</a>
+        </div>
+        <ul className="mt-3 -ml-2 flex flex-wrap">
+          <li><a href={site.github} className="flex min-h-11 items-center gap-2 px-2 font-medium hover:text-accent"><GitHubIcon />GitHub</a></li>
+          <li><a href={site.linkedin} className="flex min-h-11 items-center gap-2 px-2 font-medium hover:text-accent"><LinkedInIcon />LinkedIn</a></li>
+          <li><a href="#contact" className="flex min-h-11 items-center gap-2 px-2 font-medium hover:text-accent"><Mail className="size-5" aria-hidden="true" />Contact</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="technologies">
+        <h2 id="technologies" className="mb-4 text-lg font-semibold">What I work with</h2>
+        <Technologies groups={technologies} projectNames={Object.fromEntries(projects.map((p) => [p.slug, p.name]))} />
+      </section>
+    </div>
+  );
+}
+
+const anyLive = projects.some((p) => p.liveDemo);
+
+function Feature({ project, lead, flip }: { project: Project; lead: boolean; flip: boolean }) {
+  const [shot] = project.screenshots;
+  const image = <Image src={shot.image} alt={shot.alt} sizes="(min-width: 1248px) 690px, (min-width: 1024px) 58vw, 100vw" preload={lead} className="shot" />;
+  return (
+    <article className="grid items-start gap-x-12 gap-y-6 border-t border-line py-10 first:border-t-0 first:pt-0 last:pb-0 md:py-14 lg:grid-cols-12">
+      <div className={`lg:col-span-7 ${flip ? 'lg:order-last' : ''}`}>
+        {project.walkthrough ? <Walkthrough slug={project.slug} name={project.name} {...project.walkthrough}>{image}</Walkthrough> : image}
       </div>
-    </section>
+      <div className="lg:col-span-5">
+        <h3 className="text-2xl font-semibold md:text-[1.9rem]"><Link href={`/projects/${project.slug}`} className="hover:text-accent">{project.name}</Link></h3>
+        <p className="prose-text mt-3">{project.pitch}</p>
+        <ul className="mt-4 space-y-2">
+          {project.capabilities.map((text) => (
+            <li key={text} className="grid grid-cols-[1.35rem_minmax(0,1fr)]"><Check className="mt-1 size-4 text-accent" aria-hidden="true" />{text}</li>
+          ))}
+        </ul>
+        <p className="mt-4 text-[0.95rem] text-muted">{project.stack.join(', ')}</p>
+        <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+          {project.liveDemo ? <a href={project.liveDemo.url} className="button button-solid" aria-label={`Open the live demo of ${project.name}`}>Open the live demo</a> : null}
+          <Link href={`/projects/${project.slug}`} className={project.liveDemo ? 'button' : 'button button-solid'} aria-label={`Read the case study: ${project.name}`}>Read the case study</Link>
+          <a href={project.repository} className="flex min-h-11 items-center gap-2 font-medium hover:text-accent" aria-label={`Source on GitHub: ${project.name}`}><GitHubIcon />Source</a>
+        </p>
+        {anyLive ? (
+          <p className="mt-3 text-sm text-muted">{project.liveDemo ? 'Free hosting: the first page can take a minute or two to load.' : 'No live demo yet. The recording shows it running on my computer.'}</p>
+        ) : null}
+      </div>
+    </article>
+  );
+}
+
+function Projects() {
+  return (
+    <Section id="projects" title="Featured projects" wide>
+      <p className="prose-text -mt-4 mb-8">Four working applications. The screenshots and recordings show the real software, on synthetic data.{anyLive ? '' : ' Live demos are not online yet.'}</p>
+      <div>{projects.map((project, i) => <Feature key={project.slug} project={project} lead={i === 0} flip={i % 2 === 1} />)}</div>
+    </Section>
   );
 }
 
 function Experience() {
   return (
     <Section id="experience" title="Experience">
-      <ol className="space-y-16">
+      <ol className="space-y-12">
         {experience.map((role) => (
           <li key={role.company}>
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <h3 className="text-2xl font-semibold md:text-3xl">{role.company}</h3>
+              <h3 className="text-xl font-semibold md:text-2xl">{role.company}</h3>
               <p className="text-muted">
                 <time dateTime={role.dates.start}>{role.dates.label.split(' – ')[0]}</time>
                 {' – '}
                 {role.dates.end ? <time dateTime={role.dates.end}>{role.dates.label.split(' – ')[1]}</time> : 'Present'}
               </p>
             </div>
-            <p className="mt-1 text-lg font-medium">{role.title}</p>
-            <div className="mt-5 space-y-3">
-              {role.responsibilities.map((text) => <p key={text} className="prose-text">{text}</p>)}
-            </div>
-            <div className={`mt-7 grid gap-8 ${role.results.length ? 'xl:grid-cols-[minmax(0,1fr)_17rem]' : ''}`}>
-              <div>
-                <h4 className="font-semibold">Technical contributions</h4>
-                <ul className="mt-3 max-w-[40rem] list-disc space-y-2 pl-5 marker:text-muted">
-                  {role.contributions.map((text) => <li key={text}>{text}</li>)}
+            <p className="font-medium">{role.title}</p>
+            <p className="prose-text mt-3">{role.summary}</p>
+            {role.results.length ? (
+              <dl className="mt-5 grid max-w-[46rem] gap-x-8 gap-y-2 sm:grid-cols-2">
+                {role.results.map((result) => (
+                  <div key={result.text} className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-baseline">
+                    <dt className="text-lg font-semibold text-accent">{result.figure}</dt>
+                    <dd className="text-[0.95rem] leading-snug">{result.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            <details className="details mt-3">
+              <summary><ChevronRight className="size-4" aria-hidden="true" />More about my work at {role.company}</summary>
+              <div className="mt-2 max-w-[42rem]">
+                <ul className="list-disc space-y-2 pl-5 marker:text-muted">
+                  {[...role.responsibilities, ...role.contributions].map((text) => <li key={text}>{text}</li>)}
                 </ul>
+                <p className="mt-4 text-[0.95rem] text-muted"><span className="font-medium text-ink">Technologies:</span> {role.technologies.join(', ')}</p>
               </div>
-              {role.results.length ? (
-                <div>
-                  <h4 className="font-semibold">Results</h4>
-                  <dl className="mt-3 space-y-3">
-                    {role.results.map((result) => (
-                      <div key={result.text} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline">
-                        <dt className="text-xl font-semibold text-accent">{result.figure}</dt>
-                        <dd className="text-[0.95rem] leading-snug">{result.text}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              ) : null}
-            </div>
-            <p className="mt-6 max-w-[46rem] text-[0.95rem] text-muted"><span className="font-medium text-ink">Technologies:</span> {role.technologies.join(', ')}</p>
+            </details>
           </li>
         ))}
       </ol>
@@ -102,50 +140,9 @@ function Experience() {
   );
 }
 
-function Projects() {
-  const [lead, ...rest] = projects;
-  return (
-    <Section id="projects" title="Projects" wide>
-      <p className="prose-text -mt-3 mb-10 md:mb-14">
-        Each case study links its technical claims to the file they describe, and says what was tested, what was not, and where the project falls short.
-      </p>
-      <article>
-        <Image src={lead.screenshots[0].image} alt={lead.screenshots[0].alt} sizes="(min-width: 1248px) 1152px, 100vw" className="shot" />
-        <div className="mt-7 grid gap-x-12 gap-y-5 lg:grid-cols-2">
-          <h3 className="text-3xl font-semibold md:text-[2.75rem]"><Link href={`/projects/${lead.slug}`} className="hover:text-accent">{lead.name}</Link></h3>
-          <div>
-            <p className="prose-text">{lead.summary}</p>
-            <p className="mt-4 text-muted">{lead.technologies.slice(0, 2).flatMap((t) => t.items).join(', ')}</p>
-            <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Link href={`/projects/${lead.slug}`} className="button button-solid">Read the case study<ArrowRight className="size-4" aria-hidden="true" /></Link>
-              <a href={lead.repository} className="link py-2">Source on GitHub</a>
-            </p>
-          </div>
-        </div>
-      </article>
-      <div className="mt-16">
-        {rest.map((project) => (
-          <article key={project.slug} className="grid items-start gap-x-12 gap-y-6 border-t border-line py-10 last:pb-0 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:grid-cols-[minmax(0,1fr)_28rem]">
-            <div>
-              <h3 className="text-2xl font-semibold md:text-3xl"><Link href={`/projects/${project.slug}`} className="hover:text-accent">{project.name}</Link></h3>
-              <p className="prose-text mt-3">{project.summary}</p>
-              <p className="mt-3 text-muted">{project.technologies.slice(0, 2).flatMap((t) => t.items).join(', ')}</p>
-              <p className="mt-4 flex flex-wrap gap-x-6">
-                <Link href={`/projects/${project.slug}`} className="link py-2 font-medium" aria-label={`Read the case study: ${project.name}`}>Read the case study</Link>
-                <a href={project.repository} className="link py-2" aria-label={`Source on GitHub: ${project.name}`}>Source on GitHub</a>
-              </p>
-            </div>
-            <Image src={project.screenshots[0].image} alt={project.screenshots[0].alt} sizes="(min-width: 1024px) 448px, (min-width: 768px) 352px, 100vw" className="shot" />
-          </article>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
 function Skills() {
   return (
-    <Section id="skills" title="Skills">
+    <Section id="skills" title="Technical skills">
       <p className="prose-text">Linked skills come from a public project rather than a job, and lead to the case study where I used them.</p>
       <dl className="mt-8">
         {skills.map((group) => (
@@ -195,17 +192,14 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }} />
       <Hero />
-      <Section id="about" title="About">
-        <div className="space-y-5">{site.about.map((text) => <p key={text} className="prose-text">{text}</p>)}</div>
-      </Section>
-      <Experience />
       <Projects />
+      <Experience />
       <Skills />
       <Section id="education" title="Education">
         {education.map((entry) => (
           <div key={entry.school}>
-            <h3 className="text-2xl font-semibold md:text-3xl">{entry.school}</h3>
-            <p className="mt-2 text-lg">{entry.degree}</p>
+            <h3 className="text-xl font-semibold md:text-2xl">{entry.school}</h3>
+            <p className="mt-1 font-medium">{entry.degree}</p>
             <p className="text-muted">{entry.place}</p>
           </div>
         ))}

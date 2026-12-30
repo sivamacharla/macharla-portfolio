@@ -16,6 +16,7 @@ npm run dev        # http://localhost:3000
 | `npm run build` then `npm start` | Production build, served locally |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript |
+| `npm run test:e2e` | Browser tests of the production build in Edge or Chrome, on three screen sizes and both themes. Build first |
 | `npm run test:site` | Checks a running copy: links, anchors, resume, metadata, 404. Add `-- http://localhost:3000 --external` to request outside links too |
 
 ## Update the content
@@ -24,9 +25,10 @@ All text lives in `content/`. No component has to change.
 
 | To change | Edit |
 | --- | --- |
-| Name, introduction, About text, contact details, education | `content/site.ts` |
+| Name, introduction, contact details, education | `content/site.ts` |
 | Jobs | `content/experience.ts` |
 | Skills | `content/skills.ts` |
+| Technology overview at the top | `content/technologies.ts`, logos in `public/tech/` |
 | Projects | `content/projects/` |
 | Resume PDF | `public/resume/Macharla-Vimjam-Resume.pdf` |
 
@@ -38,11 +40,17 @@ All text lives in `content/`. No component has to change.
 
 1. Put a screenshot in `content/projects/images/`.
 2. Copy an existing file in `content/projects/` and fill it in. `types.ts` describes each field, and TypeScript reports anything missing.
-3. Add it to the list in `content/projects/index.ts`. The order there is the order on the site, and the first project gets the large slot.
+3. Add it to the list in `content/projects/index.ts`. The order there is the order on the site.
 
 The home page, case-study page, sitemap and link previews update from that list.
 
 **Citations.** In case-study text, `[^path/to/file]` becomes a numbered link to that file in the project's repository, at the commit set in `commit`. After changing `commit`, run `npm run test:site -- http://localhost:3000 --external` to find files that have moved.
+
+**Diagrams.** `architecture.diagram` lists the parts of a system with their column and row, and the arrows between them. Connected parts must share a row or a column.
+
+**Recordings.** `walkthrough` needs `<slug>.mp4` and `<slug>.vtt` in `public/walkthroughs/`. [docs/live-demos.md](docs/live-demos.md) says how they are made.
+
+**Live demos.** Fill in `liveDemo` only after the public address has been checked. See [docs/live-demos.md](docs/live-demos.md).
 
 **Social preview.** `app/opengraph-image.png` (1200 × 630) is the image shown when the home page is shared. Case studies use their first screenshot.
 
@@ -67,7 +75,7 @@ Redeploy after changing any of them, because the pages are built ahead of time.
 
 Without `RESEND_API_KEY`, the form opens the visitor's email app with the message filled in. With the key, it sends directly. Until a domain is verified, Resend delivers only to the email address of your own Resend account, so sign up with the address that should receive the messages.
 
-The form has a hidden field against simple bots and rejects requests from other sites. It has no rate limit. If it attracts spam, add a rate-limit rule for `/api/contact` in the Vercel Firewall.
+The form has a hidden field against simple bots and rejects requests from other sites. It accepts five messages in ten minutes from one address. Each running server counts for itself, so for an exact limit add a rate-limit rule for `/api/contact` in the Vercel Firewall.
 
 ### Custom domain
 
@@ -81,9 +89,13 @@ The form has a hidden field against simple bots and rejects requests from other 
 app/          pages, API route, sitemap, robots, icons
 components/   reusable interface parts
 content/      all text, project data and screenshots
+docs/         live demo plan and status
 lib/          citations, contact form rules, site address
-public/       resume PDF
-scripts/      site checker
+public/       resume PDF, logos, recordings
+scripts/      site checker, recorder
+tests/        browser tests
 ```
 
-Colours and type are defined at the top of `app/globals.css`.
+Colors and type are defined at the top of `app/globals.css`.
+
+Technology logos are from [Devicon](https://devicon.dev) (MIT) and [Simple Icons](https://simpleicons.org) (CC0). They belong to their owners and only name the tools I use.

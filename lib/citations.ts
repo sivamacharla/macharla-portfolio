@@ -4,7 +4,7 @@ const CITATION = /\[\^([^\]]+)\]/g;
 
 /** Every file cited in a case study, in reading order. The position in this list is the citation number. */
 export function citedFiles(project: Project): string[] {
-  const { overview, problem, architecture, contributions, challenges, evaluation, limitations } = project;
+  const { overview, problem, architecture, contributions, challenges, security, evaluation, deployment, limitations } = project;
   const text = [
     ...overview,
     ...problem,
@@ -12,8 +12,10 @@ export function citedFiles(project: Project): string[] {
     ...architecture.steps.map((s) => s.text),
     ...contributions,
     ...challenges.flatMap((c) => c.text),
+    ...security,
     evaluation.intro,
     ...evaluation.notes,
+    ...deployment,
     ...limitations,
   ].join('\n');
   return [...new Set([...text.matchAll(CITATION)].map((m) => m[1]!))];

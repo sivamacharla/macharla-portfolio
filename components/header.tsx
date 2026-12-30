@@ -24,11 +24,11 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-paper">
-      <div className="shell flex min-h-16 flex-wrap items-center justify-between gap-x-6">
+      <div className="shell flex min-h-16 flex-wrap items-center justify-between">
         <Link href="/" aria-label={`${site.name}, home`} onClick={() => setOpen(false)} className="py-2">
           <Mark className="h-7 w-8" />
         </Link>
-        <div className="flex items-center gap-1 lg:order-last">
+        <div className="flex items-center gap-1 lg:order-last lg:ml-6">
           <ThemeToggle />
           <button
             ref={button}
@@ -42,7 +42,7 @@ export function Header() {
             Menu
           </button>
         </div>
-        <nav id="site-navigation" aria-label="Main" className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-paper px-[clamp(1.25rem,4vw,3rem)] pb-4 lg:static lg:block lg:overflow-visible lg:border-0 lg:p-0`}>
+        <nav id="site-navigation" aria-label="Main" className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-paper px-[clamp(1.25rem,4vw,3rem)] pb-4 lg:static lg:ml-auto lg:block lg:overflow-visible lg:border-0 lg:p-0`}>
           <ul className="lg:flex lg:gap-6">
             {navigation.map(({ label, href }) => (
               <li key={href} className="border-t border-line lg:border-0">

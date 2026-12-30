@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.452 --> 00:00:05.657
+A fictional shop. A rule-based planner takes the place of a language model.
+
+00:00:05.707 --> 00:00:12.810
+Alice asks about her order. Every step of the agent is shown.
+
+00:00:12.860 --> 00:00:21.243
+That order belongs to Bob. The gateway answers as if it did not exist.
+
+00:00:21.293 --> 00:00:29.285
+An injection attempt is stopped before the agent does anything.
+
+00:00:29.335 --> 00:00:34.440
+A refund request is accepted, but held for a person.
+
+00:00:34.490 --> 00:00:39.242
+The reviewer sees the request, and an audit log of every call.
+
+00:00:39.292 --> 00:00:42.742
+Only the reviewer’s token can approve it.

@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.428 --> 00:00:05.522
+Six fictional patients. This is a demonstration, not a medical product.
+
+00:00:05.572 --> 00:00:09.402
+Each field is marked as documented, pending, missing or in conflict.
+
+00:00:09.452 --> 00:00:15.039
+These records disagree on the stage. The app shows both and does not choose.
+
+00:00:15.089 --> 00:00:20.621
+Every value carries a quote from the record it came from.
+
+00:00:20.671 --> 00:00:25.436
+Missing information becomes a question for the patient.
+
+00:00:25.486 --> 00:00:29.436
+The debugger compares the retrieval strategies on one question.
+
+00:00:29.486 --> 00:00:33.404
+The hosted version uses a small embedder and no reranker.
+
+00:00:33.454 --> 00:00:37.409
+The evaluation shows results measured with the full models.

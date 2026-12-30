@@ -13,6 +13,7 @@ export function ContactForm({ to, canSend }: { to: string; canSend: boolean }) {
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<ContactErrors>({});
   const [draft, setDraft] = useState<ContactMessage | null>(null);
+  const [reason, setReason] = useState<string>();
   const form = useRef<HTMLFormElement>(null);
 
   function showErrors(next: ContactErrors) {
@@ -40,11 +41,12 @@ export function ContactForm({ to, canSend }: { to: string; canSend: boolean }) {
         form.current?.reset();
         return setStatus('sent');
       }
-      const body = (await response.json().catch(() => ({}))) as { errors?: ContactErrors };
+      const body = (await response.json().catch(() => ({}))) as { error?: string; errors?: ContactErrors };
       if (body.errors) {
         showErrors(body.errors);
         return setStatus('idle');
       }
+      setReason(response.status === 429 ? body.error : undefined);
       setStatus('failed');
     } catch {
       setStatus('failed');
@@ -90,7 +92,7 @@ export function ContactForm({ to, canSend }: { to: string; canSend: boolean }) {
           {status === 'sent' ? 'Message sent. I will reply by email.' : null}
           {status === 'opened' ? <>Your email app should have opened with the message. If it did not, write to {to}.</> : null}
           {status === 'failed' && draft ? (
-            <>The message was not sent. Try again, or <a className="link" href={mailto(to, draft)}>send it from your email app</a>.</>
+            <>The message was not sent. {reason ?? 'Try again'}{reason ? ' You can also' : ', or'} <a className="link" href={mailto(to, draft)}>send it from your email app</a>.</>
           ) : null}
         </p>
       </div>
