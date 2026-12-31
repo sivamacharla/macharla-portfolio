@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist_Mono, Instrument_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { FloatingNavbar } from '@/components/floating-navbar';
 import { Footer } from '@/components/footer';
-import { Header } from '@/components/header';
+import { ScrollReveal } from '@/components/motion/scroll-reveal';
 import { site } from '@/content/site';
 import { siteUrl } from '@/lib/site-url';
 import './globals.css';
 
-const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans', display: 'swap' });
+const instrumentSans = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument-sans', display: 'swap' });
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap', preload: false });
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#131316' },
+    { media: '(prefers-color-scheme: dark)', color: '#121215' },
   ],
 };
 
@@ -32,17 +33,18 @@ const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${instrumentSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-ink focus:px-4 focus:py-3 focus:text-paper">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-40 focus:bg-ink focus:px-4 focus:py-3 focus:text-paper">
           Skip to content
         </a>
-        <Header />
-        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+        <FloatingNavbar />
+        <main id="main" tabIndex={-1} className="pt-19 outline-none">{children}</main>
         <Footer />
+        <ScrollReveal />
       </body>
     </html>
   );

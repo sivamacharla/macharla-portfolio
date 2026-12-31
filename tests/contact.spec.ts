@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+/** The stand-in for the mail service, one port above the site. */
+const mail = `http://127.0.0.1:${Number(process.env.E2E_PORT ?? 3107) + 1}`;
 const message = { name: 'Test Person', email: 'person@example.com', message: 'Hello from the test.' };
 
 test('the form explains what is missing', async ({ page }) => {
@@ -20,7 +22,7 @@ test('the API sends, refuses and limits', async ({ request }, info) => {
   const post = (data: unknown, visitor: string, headers = {}) => request.post('/api/contact', { data, headers: { 'x-forwarded-for': `${run}-${visitor}`, ...headers } });
 
   expect((await post(message, 'a')).status()).toBe(200);
-  expect((await (await request.get('http://127.0.0.1:3108')).json()).reply_to).toBe('person@example.com');
+  expect((await (await request.get(mail)).json()).reply_to).toBe('person@example.com');
   expect((await post({ ...message, email: 'x' }, 'a')).status()).toBe(400);
   expect((await post({ ...message, message: 'x'.repeat(30_000) }, 'a')).status()).toBe(413);
   expect((await post(message, 'a', { origin: 'https://elsewhere.example' })).status()).toBe(403);
@@ -28,7 +30,7 @@ test('the API sends, refuses and limits', async ({ request }, info) => {
 
   // A bot fills in the hidden field. It is told that all is well, and nothing is sent.
   expect((await post({ ...message, name: 'Bot', website: 'spam.example' }, 'b')).status()).toBe(200);
-  expect((await (await request.get('http://127.0.0.1:3108')).json()).subject).not.toContain('Bot');
+  expect((await (await request.get(mail)).json()).subject).not.toContain('Bot');
 
   const answers = [];
   for (let i = 0; i < 7; i++) answers.push((await post(message, 'c')).status());

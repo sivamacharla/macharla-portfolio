@@ -1,4 +1,5 @@
 import trace from './images/agent-trace.png';
+import poster from './images/poster-llm-agent-tool-gateway.jpg';
 import type { Project } from './types';
 
 export const llmAgentToolGateway: Project = {
@@ -20,8 +21,10 @@ export const llmAgentToolGateway: Project = {
   },
   walkthrough: {
     seconds: 43,
+    poster,
     description: 'Looks up an order, is refused another customer’s order, has an injection attempt blocked, requests a refund, and then approves it as the reviewer.',
   },
+  demoModel: 'Simulated model: a rule-based planner takes the place of an LLM.',
   repository: 'https://github.com/sivamacharla/llm-agent-tool-gateway',
   commit: '9323c52943c6742079321ffa88088cdc4b024b31',
   screenshots: [

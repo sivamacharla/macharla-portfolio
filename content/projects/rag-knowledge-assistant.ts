@@ -1,4 +1,5 @@
 import answer from './images/rag-answer.png';
+import poster from './images/poster-rag-knowledge-assistant.jpg';
 import type { Project } from './types';
 
 export const ragKnowledgeAssistant: Project = {
@@ -20,8 +21,10 @@ export const ragKnowledgeAssistant: Project = {
   },
   walkthrough: {
     seconds: 23,
+    poster,
     description: 'Asks about unused vacation days, opens the cited passages with their scores, and asks a question that the documents cannot answer.',
   },
+  demoModel: 'No LLM: answers are sentences copied from the documents.',
   repository: 'https://github.com/sivamacharla/rag-knowledge-assistant',
   commit: 'd376b3c5e5c062652b41a0bc81f3dcdb50a552c4',
   screenshots: [
