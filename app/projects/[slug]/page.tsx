@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -7,6 +8,7 @@ import { Diagram } from '@/components/diagram';
 import { GitHubIcon } from '@/components/icons';
 import { Pipeline } from '@/components/pipeline';
 import { RichText } from '@/components/rich-text';
+import { SectionNav } from '@/components/section-nav';
 import { Walkthrough } from '@/components/walkthrough';
 import { findProject, projects } from '@/content/projects';
 import type { Screenshot } from '@/content/projects/types';
@@ -56,7 +58,7 @@ function Part({ id, children }: { id: (typeof sections)[number][0]; children: Re
 
 function Figure({ shot, sizes }: { shot: Screenshot; sizes: string }) {
   return (
-    <figure>
+    <figure data-reveal="up">
       <Image src={shot.image} alt={shot.alt} sizes={sizes} className="shot" />
       <figcaption className="mt-3 max-w-[44rem] text-[0.95rem] text-muted">{shot.caption}</figcaption>
     </figure>
@@ -77,16 +79,17 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <article className="shell pt-10 pb-16 md:pt-14">
       <header>
-        <p><Link href="/#projects" className="link">All projects</Link></p>
-        <h1 className="page-title mt-4">{project.name}</h1>
+        <p><Link href="/#projects" className="inline-flex min-h-11 items-center gap-2 text-muted hover:text-accent"><ArrowLeft className="size-4" aria-hidden="true" />All projects</Link></p>
+        <h1 className="page-title mt-3">{project.name}</h1>
         <p className="lead mt-4 max-w-[42rem]">{project.summary}</p>
         <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          {project.liveDemo ? <a href={project.liveDemo.url} className="button button-solid">Open the live demo</a> : null}
-          <a href={project.repository} className={project.liveDemo ? 'button' : 'button button-solid'}><GitHubIcon className="size-4.5" />View the repository</a>
-          {project.liveDemo ? null : <span className="text-muted">No live demo yet</span>}
+          {project.liveDemo ? <a href={project.liveDemo.url} className="button button-solid">Live demo<ArrowRight className="arrow size-4" aria-hidden="true" /></a> : null}
+          <a href={project.repository} className={project.liveDemo ? 'button' : 'button button-solid'}><GitHubIcon className="size-4.5" />GitHub</a>
+          {project.liveDemo ? null : <span className="text-muted">No live demo yet. The recording below shows it running.</span>}
         </p>
+        <p className="mt-4 text-sm text-muted">{project.demoModel}</p>
       </header>
-      <section aria-labelledby="brief" className="mt-10 bg-tint p-5 md:p-7">
+      <section aria-labelledby="brief" className="mt-10 rounded-2xl bg-tint p-6 md:p-8">
         <h2 id="brief" className="mb-4 text-lg">In 30 seconds</h2>
         <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
           {([['What it does', project.brief.does], ['What I built', project.brief.built], ['Evidence', project.brief.evidence], ['Status', project.brief.status]] as const).map(([label, text]) => (
@@ -99,17 +102,13 @@ export default async function ProjectPage({ params }: Props) {
       </section>
       <div className="my-10 md:my-14">
         <figure>
-          {project.walkthrough ? <Walkthrough slug={project.slug} name={project.name} {...project.walkthrough}>{coverImage}</Walkthrough> : coverImage}
-          <figcaption className="mt-3 max-w-[44rem] text-[0.95rem] text-muted">{cover.caption}{project.walkthrough ? ` Recording: ${project.walkthrough.description}` : ''}</figcaption>
+          <Walkthrough slug={project.slug} name={project.name} seconds={project.walkthrough.seconds} description={project.walkthrough.description}>{coverImage}</Walkthrough>
+          <figcaption className="mt-3 max-w-[44rem] text-[0.95rem] text-muted">{cover.caption} Recording: {project.walkthrough.description}</figcaption>
         </figure>
       </div>
 
       <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-14">
-        <nav aria-label="On this page" className="mb-12 lg:sticky lg:top-24 lg:mb-0 lg:self-start">
-          <ul className="flex flex-wrap gap-x-5 lg:block">
-            {sections.map(([id, title]) => <li key={id}><a href={`#${id}`} className="block py-1.5 text-muted hover:text-accent">{title}</a></li>)}
-          </ul>
-        </nav>
+        <SectionNav sections={sections} page={project.slug} />
         <div>
           <Part id="overview">{paragraphs(project.overview)}</Part>
           <Part id="problem">{paragraphs(project.problem)}</Part>
@@ -186,7 +185,7 @@ export default async function ProjectPage({ params }: Props) {
       </div>
       <p className="border-t border-line pt-10 text-muted">
         Next project
-        <Link href={`/projects/${next.slug}`} className="mt-1 block text-2xl font-semibold tracking-[-0.02em] text-ink hover:text-accent">{next.name}</Link>
+        <Link href={`/projects/${next.slug}`} className="mt-1 flex items-center gap-3 text-2xl font-semibold tracking-[-0.02em] text-ink transition-colors hover:text-accent md:text-3xl">{next.name}<ArrowRight className="arrow size-6 shrink-0" aria-hidden="true" /></Link>
       </p>
     </article>
   );

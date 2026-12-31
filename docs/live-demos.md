@@ -1,6 +1,6 @@
 # Live demos: plan and status
 
-Status on December 30, 2026: **nothing is deployed yet.** Each project has a demo container that was built and checked on my
+Status on December 31, 2026: **nothing is deployed yet.** Three of the four addresses that Render would assign were requested and answered 404. Each project has a demo container that was built and checked on my
 computer, with the limits of the free host. The remaining step needs a hosting account, which only I can create.
 
 | Project | Demo files | Start at 0.1 CPU | Memory used, of 512 MB | Outside checks |

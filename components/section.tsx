@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react';
 
-/** A titled section: the heading stays beside its content on wide screens. */
-export function Section({ id, title, children, wide = false }: { id: string; title: string; children: ReactNode; wide?: boolean }) {
+/** A titled section. `aside` keeps the heading beside its content on wide screens. */
+export function Section({ id, title, intro, children, aside = false }: { id: string; title: string; intro?: string; children: ReactNode; aside?: boolean }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="shell">
-      <div className={`border-t border-line ${wide ? 'py-10 md:pt-12 md:pb-20' : 'py-14 md:py-20'} ${wide ? '' : 'lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12'}`}>
-        <h2 id={`${id}-title`} className={`mb-8 text-2xl ${wide ? 'md:text-3xl' : 'lg:sticky lg:top-24 lg:mb-0 lg:self-start'}`}>
-          {title}
-        </h2>
-        <div>{children}</div>
+      <div className={`border-t border-line py-16 md:py-24 ${aside ? 'lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12' : ''}`}>
+        <div data-reveal="up" className={aside ? 'mb-10 lg:mb-0' : 'mb-10 md:mb-14'}>
+          <h2 id={`${id}-title`} className="section-title">{title}</h2>
+          {intro ? <p className="prose-text mt-4 text-muted">{intro}</p> : null}
+        </div>
+        <div className="min-w-0">{children}</div>
       </div>
     </section>
   );

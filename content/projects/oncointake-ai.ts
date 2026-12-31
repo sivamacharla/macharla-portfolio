@@ -1,5 +1,6 @@
 import conflict from './images/oncointake-conflict.png';
 import evaluation from './images/oncointake-evaluation.png';
+import poster from './images/poster-oncointake-ai.jpg';
 import type { Project } from './types';
 
 export const oncointakeAi: Project = {
@@ -21,8 +22,10 @@ export const oncointakeAi: Project = {
   },
   walkthrough: {
     seconds: 38,
+    poster,
     description: 'Opens a fictional patient whose records disagree on the stage, reads the source quotes, writes the summary, and compares retrieval strategies.',
   },
+  demoModel: 'No LLM: rules extract the values and code writes the summary.',
   repository: 'https://github.com/sivamacharla/oncointake-ai',
   commit: 'f4aaf3fd8ecdae3f56d35f79f121011bd2abf639',
   screenshots: [

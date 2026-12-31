@@ -1,5 +1,6 @@
 'use client';
 
+import { Check } from 'lucide-react';
 import { useRef, useState, type FormEvent } from 'react';
 import { validateContact, LIMITS, type ContactErrors, type ContactMessage } from '@/lib/contact';
 
@@ -88,11 +89,11 @@ export function ContactForm({ to, canSend }: { to: string; canSend: boolean }) {
         <button type="submit" disabled={status === 'sending'} className="button button-solid cursor-pointer">
           {canSend ? (status === 'sending' ? 'Sending…' : 'Send message') : 'Open in your email app'}
         </button>
-        <p role="status" className="mt-3 min-h-6">
-          {status === 'sent' ? 'Message sent. I will reply by email.' : null}
-          {status === 'opened' ? <>Your email app should have opened with the message. If it did not, write to {to}.</> : null}
+        <p role="status" className="status mt-3 min-h-6">
+          {status === 'sent' ? <span className="flex items-center gap-2"><Check className="size-4 text-accent" aria-hidden="true" />Message sent. I will reply by email.</span> : null}
+          {status === 'opened' ? <span className="block">Your email app should have opened with the message. If it did not, write to {to}.</span> : null}
           {status === 'failed' && draft ? (
-            <>The message was not sent. {reason ?? 'Try again'}{reason ? ' You can also' : ', or'} <a className="link" href={mailto(to, draft)}>send it from your email app</a>.</>
+            <span className="block">The message was not sent. {reason ?? 'Try again'}{reason ? ' You can also' : ', or'} <a className="link" href={mailto(to, draft)}>send it from your email app</a>.</span>
           ) : null}
         </p>
       </div>

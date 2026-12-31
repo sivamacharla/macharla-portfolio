@@ -19,6 +19,12 @@ npm run dev        # http://localhost:3000
 | `npm run test:e2e` | Browser tests of the production build in Edge or Chrome, on three screen sizes and both themes. Build first |
 | `npm run test:site` | Checks a running copy: links, anchors, resume, metadata, 404. Add `-- http://localhost:3000 --external` to request outside links too |
 
+The browser tests take about three minutes. To run one screen size, or several side by side, give each its own port:
+
+```bash
+E2E_PORT=3117 npx playwright test --project=tablet --trace off --output=test-results/tablet
+```
+
 ## Update the content
 
 All text lives in `content/`. No component has to change.
@@ -26,15 +32,16 @@ All text lives in `content/`. No component has to change.
 | To change | Edit |
 | --- | --- |
 | Name, introduction, contact details, education | `content/site.ts` |
-| Jobs | `content/experience.ts` |
+| Jobs | `content/experience.ts`, logos in `content/logos/` |
 | Skills | `content/skills.ts` |
-| Technology logos at the top | `content/technologies.ts`, files in `public/tech/` |
+| The interactive diagram in the skills section | `content/architecture.ts` |
+| Technology logos under the introduction | `content/technologies.ts`, files in `public/tech/` |
 | Projects | `content/projects/` |
 | Resume PDF | `public/resume/Macharla-Vimjam-Resume.pdf` |
 
 **Resume.** Replace the PDF and keep the file name. If the new resume changes a job or a skill, update the matching content file as well.
 
-**Skills.** Skills from the resume are plain strings. A skill that comes only from a project is written as `{ name: 'Qdrant', project: 'oncointake-ai' }` and links to that case study.
+**Skills.** Skills from the resume are plain strings. A skill that comes only from a project is written as `{ name: 'Qdrant', project: 'oncointake-ai', note: '…' }`. It links to that case study and shows the note in a tooltip.
 
 **Add a project.**
 
@@ -48,9 +55,13 @@ The home page, case-study page, sitemap and link previews update from that list.
 
 **Diagrams.** `architecture.diagram` lists the parts of a system with their column and row, and the arrows between them. Connected parts must share a row or a column.
 
-**Recordings.** `walkthrough` needs `<slug>.mp4` and `<slug>.vtt` in `public/walkthroughs/`. [docs/live-demos.md](docs/live-demos.md) says how they are made.
+**Recordings.** `walkthrough` needs `<slug>.mp4` and `<slug>.vtt` in `public/walkthroughs/`, in 16:10, and one frame of it as `poster` in `content/projects/images/`. [docs/live-demos.md](docs/live-demos.md) says how they are made.
 
 **Live demos.** Fill in `liveDemo` only after the public address has been checked. See [docs/live-demos.md](docs/live-demos.md).
+
+**Logo.** Drawn in `components/mark.tsx` and `app/icon.svg`. `node scripts/build-brand.mjs` renders the social preview and the home-screen icon from it. [docs/brand/README.md](docs/brand/README.md) has the concepts and the sources of the company logos.
+
+**Motion.** Timings and entrances are in `app/globals.css`. Give an element `data-reveal="up"` (or `left`, `right`, `group`) and it plays when it scrolls into view. Everything is visible without JavaScript and still with reduced motion.
 
 **Social preview.** `app/opengraph-image.png` (1200 × 630) is the image shown when the home page is shared. Case studies use their first screenshot.
 

@@ -16,7 +16,7 @@ export default function ResumePage() {
         </p>
       </div>
       {/* Phone browsers do not show PDFs inside a page, so small screens get the two buttons only. */}
-      <iframe src={site.resume} title={`Resume of ${site.name}`} className="mt-8 hidden h-[80vh] min-h-[40rem] w-full rounded-sm border border-line md:block" />
+      <iframe src={site.resume} title={`Resume of ${site.name}`} className="mt-8 hidden h-[80vh] min-h-[40rem] w-full rounded-2xl border border-line md:block" />
       <p className="mt-8 max-w-[34rem] md:hidden">Open the PDF to read it in your browser, or download a copy.</p>
     </div>
   );

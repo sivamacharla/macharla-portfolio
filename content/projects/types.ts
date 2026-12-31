@@ -20,6 +20,8 @@ export interface Walkthrough {
   seconds: number;
   /** What the recording shows, for people who do not play it. */
   description: string;
+  /** A frame of the recording, shown on the home page until it plays. */
+  poster: StaticImageData;
 }
 
 export interface DiagramNode {
@@ -56,8 +58,10 @@ export interface Project {
   commit: string;
   /** Leave out until the address has been opened and checked from outside (README, "Live demos"). */
   liveDemo?: { url: string; commit: string; checked: string };
-  walkthrough?: Walkthrough;
-  /** Shown first in the case study and on the home page. */
+  walkthrough: Walkthrough;
+  /** What answers in the demo and the recording: a real language model, or what stands in for it. */
+  demoModel: string;
+  /** The first one opens the case study and is its link preview. */
   screenshots: [Screenshot, ...Screenshot[]];
   overview: Rich[];
   problem: Rich[];

@@ -1,6 +1,13 @@
+import type { StaticImageData } from 'next/image';
+import bluepine from './logos/bluepine-software.png';
+import mtouch from './logos/mtouch-labs.png';
+import worldpay from './logos/worldpay.png';
+
 /** Employment history. Every line, figure and qualifier comes from the resume. */
 export interface Role {
   company: string;
+  /** The company's own artwork, from its website. Sources are in docs/brand/README.md. */
+  logo: StaticImageData;
   title: string;
   /** Shown as written; `start` and `end` are the machine-readable versions. */
   dates: { label: string; start: string; end?: string };
@@ -15,6 +22,7 @@ export interface Role {
 export const experience: Role[] = [
   {
     company: 'Worldpay',
+    logo: worldpay,
     title: 'Gen AI Engineer',
     dates: { label: 'Feb 2026 – Present', start: '2026-02' },
     summary: 'I build AI services and LangGraph agents for payment operations. They analyze cases and classify exceptions, and they can act only through approved, permission-checked APIs.',
@@ -40,6 +48,7 @@ export const experience: Role[] = [
   },
   {
     company: 'Bluepine Software',
+    logo: bluepine,
     title: 'Generative AI Full Stack Engineer',
     dates: { label: 'Jul 2025 – Dec 2025', start: '2025-07', end: '2025-12' },
     summary: 'I built document search and question answering for enterprise users, from ingesting PDF and Office files to the React interface that shows the sources.',
@@ -63,6 +72,7 @@ export const experience: Role[] = [
   },
   {
     company: 'mTouch Labs',
+    logo: mtouch,
     title: 'Software Engineer',
     dates: { label: 'Mar 2020 – Dec 2023', start: '2020-03', end: '2023-12' },
     summary: 'I developed Python services and React applications for enterprise workflows, reporting and transaction processing, connected through Kafka.',

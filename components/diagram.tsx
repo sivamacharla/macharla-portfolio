@@ -45,7 +45,7 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
   const kinds = [...new Set(data.nodes.map((n) => n.kind))];
 
   return (
-    <figure className="mt-8">
+    <figure data-reveal="diagram" className="mt-8">
       <div className="overflow-x-auto" tabIndex={0} role="group" aria-label="Architecture diagram, scrolls sideways on small screens">
         <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={data.description} className="w-full min-w-[46rem]">
           <defs>
@@ -66,7 +66,7 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
               <text x={Math.min(...around.map((p) => p.x)) + 2} y={Math.min(...around.map((p) => p.y)) - 18} fontSize="13" fill="var(--color-muted)">{data.boundary!.label}</text>
             </>
           ) : null}
-          {data.edges.map((edge) => {
+          {data.edges.map((edge, i) => {
             const a = corner(node(edge.from).at);
             const b = corner(node(edge.to).at);
             const across = a.y === b.y;
@@ -75,7 +75,7 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
             const from = across ? { x: a.x + (forward > 0 ? BOX.width : 0), y: a.y + BOX.height / 2 } : { x: a.x + BOX.width / 2, y: a.y + (forward > 0 ? BOX.height + 1 : -1) };
             const to = across ? { x: b.x + (forward > 0 ? -2 : BOX.width + 2), y: from.y } : { x: from.x, y: b.y + (forward > 0 ? -2 : BOX.height + 4) };
             return (
-              <g key={`${edge.from}-${edge.to}`}>
+              <g key={`${edge.from}-${edge.to}`} style={{ '--i': i + 2 }}>
                 <path d={`M${from.x} ${from.y}L${to.x} ${to.y}`} stroke="var(--color-muted)" strokeWidth="1.5" strokeDasharray={edge.optional ? '4 4' : undefined} markerEnd={`url(#${id}-arrow)`} />
                 {edge.label ? (
                   <text x={across ? (from.x + to.x) / 2 : from.x + 9} y={across ? from.y - 8 : (from.y + to.y) / 2 + 4} textAnchor={across ? 'middle' : 'start'} fontSize="13" fill="var(--color-muted)">
@@ -85,11 +85,11 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
               </g>
             );
           })}
-          {data.nodes.map((n) => {
+          {data.nodes.map((n, i) => {
             const { x, y } = corner(n.at);
             const lower = n.kind === 'store' ? 5 : 0;
             return (
-              <g key={n.id}>
+              <g key={n.id} style={{ '--i': i }}>
                 <Shape node={n} />
                 <text x={x + BOX.width / 2} y={y + (n.detail ? 28 : 37) + lower} textAnchor="middle" fontSize="15.5" fontWeight="600" fill="var(--color-ink)">{n.label}</text>
                 {n.detail ? <text x={x + BOX.width / 2} y={y + 47 + lower} textAnchor="middle" fontSize="13" fill="var(--color-muted)">{n.detail}</text> : null}

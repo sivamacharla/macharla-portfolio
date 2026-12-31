@@ -1,6 +1,7 @@
 import chat from './images/conversation-chat.png';
 import evidence from './images/conversation-evidence.png';
 import insights from './images/conversation-insights.png';
+import poster from './images/poster-conversation-intelligence-engine.jpg';
 import type { Project } from './types';
 
 export const conversationIntelligenceEngine: Project = {
@@ -22,8 +23,10 @@ export const conversationIntelligenceEngine: Project = {
   },
   walkthrough: {
     seconds: 46,
+    poster,
     description: 'Opens an analyzed conversation with its quotes, looks at rising issues, asks for evidence of billing complaints, and approves an action that the worker then runs.',
   },
+  demoModel: 'Simulated model: keyword rules take the place of an LLM.',
   repository: 'https://github.com/sivamacharla/conversation-intelligence-engine',
   commit: 'f1142047f87e08d0b27cba2885b32d33aab04912',
   screenshots: [
