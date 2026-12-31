@@ -20,10 +20,10 @@ export function Pipeline({ steps, sources }: { steps: Project['architecture']['s
           {i < steps.length - 1 ? <span aria-hidden="true" className="absolute top-4 bottom-[-0.5rem] left-[0.5625rem] w-0.5 bg-line" /> : null}
           <span aria-hidden="true" className={`relative mt-[0.35rem] ml-[0.1875rem] size-3.5 ${MARKER[step.kind]}`} />
           <div>
-            <h4 className="text-lg font-semibold">{step.title}</h4>
+            <h4 className="text-base">{step.title}</h4>
             <p className={`text-sm ${step.kind === 'check' || step.kind === 'person' ? 'text-accent' : 'text-muted'}`}>{LABEL[step.kind]}</p>
           </div>
-          <p className="col-start-2 mt-1 max-w-[38rem] font-serif text-[1.0625rem] md:col-start-3 md:mt-0">
+          <p className="col-start-2 mt-1 max-w-[38rem] text-pretty md:col-start-3 md:mt-0">
             <RichText text={step.text} sources={sources} />
           </p>
         </li>

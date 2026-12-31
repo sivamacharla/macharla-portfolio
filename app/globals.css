@@ -9,8 +9,8 @@
   --color-line: light-dark(#dcdce1, #34343c);
   --color-accent: light-dark(#8a2c56, #e78fb4);
   --color-transparent: transparent;
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --radius-sm: 3px;
 }
 
@@ -21,8 +21,8 @@
 
 @layer base {
   html { scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
-  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.55; }
-  h1, h2, h3 { text-wrap: balance; line-height: 1.12; letter-spacing: -0.015em; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.6; }
+  h1, h2, h3, h4 { text-wrap: balance; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 2px; }
   ::selection { background: var(--color-accent); color: var(--color-paper); }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -30,22 +30,24 @@
 
 @layer components {
   .shell { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
-  .display { font-stretch: 116%; font-weight: 640; letter-spacing: -0.035em; }
-  .prose-text { font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.62; text-wrap: pretty; max-width: 40rem; }
+  /* The one size for page titles. */
+  .page-title { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.12; letter-spacing: -0.035em; }
+  /* The paragraph under a page title. */
+  .lead { font-size: 1.125rem; line-height: 1.6; text-wrap: pretty; }
+  .prose-text { font-size: 1.0625rem; line-height: 1.65; text-wrap: pretty; max-width: 40rem; }
+  /* File paths, commits and technology lists. */
+  .meta { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.6; }
   .link { text-decoration: underline; text-decoration-color: var(--color-line); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; transition: text-decoration-color 150ms; }
   .link:hover { text-decoration-color: var(--color-accent); }
-  .button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 0.95rem; border: 1.5px solid var(--color-ink); border-radius: var(--radius-sm); font-weight: 560; transition: background-color 150ms, color 150ms, border-color 150ms; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 0.9rem; border: 1.5px solid var(--color-ink); border-radius: var(--radius-sm); font-weight: 500; transition: background-color 150ms, color 150ms, border-color 150ms; }
   .button:hover { border-color: var(--color-accent); color: var(--color-accent); }
   .button-solid { background: var(--color-ink); color: var(--color-paper); }
   .button-solid:hover { background: var(--color-accent); color: var(--color-paper); }
   .button:disabled { opacity: 0.6; cursor: wait; }
   .field { width: 100%; padding: 0.65rem 0.8rem; background: transparent; border: 1.5px solid var(--color-muted); border-radius: var(--radius-sm); font: inherit; }
   .field[aria-invalid='true'] { border-color: var(--color-accent); }
-  .tech { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem; min-height: 4.1rem; padding: 0.4rem 0.15rem; border: 1px solid transparent; border-radius: var(--radius-sm); font-size: 0.8125rem; line-height: 1.15; cursor: pointer; transition: background-color 150ms, border-color 150ms; }
-  .tech:hover { background: var(--color-tint); }
-  .tech[aria-pressed='true'] { border-color: var(--color-accent); background: var(--color-tint); }
   .tech-tint { display: block; background: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: contain; }
-  .details > summary { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; cursor: pointer; font-weight: 560; list-style: none; }
+  .details > summary { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; cursor: pointer; font-weight: 500; list-style: none; }
   .details > summary::-webkit-details-marker { display: none; }
   .details > summary:hover { color: var(--color-accent); }
   .details > summary > svg { transition: transform 150ms; }

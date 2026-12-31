@@ -7,26 +7,35 @@ test('the sections come in the intended order', async ({ page }) => {
   expect(await page.getByRole('heading', { level: 2 }).allTextContents()).toEqual(['What I work with', 'Featured projects', 'Experience', 'Technical skills', 'Education', 'Contact']);
 });
 
-test('a technology shows where it was used', async ({ page }) => {
+test('the technologies are plain logos with names', async ({ page, request }) => {
   await page.goto('/');
-  const kafka = page.getByRole('button', { name: 'Kafka' });
-  await kafka.click();
-  await expect(kafka).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByText('At work: Worldpay, mTouch Labs')).toBeVisible();
-  const height = () => page.locator('[aria-live=polite]').first().evaluate((e) => e.getBoundingClientRect().height);
-  const before = await height();
-  await page.getByRole('button', { name: 'LangGraph' }).focus();
-  await page.keyboard.press('Enter');
-  await page.getByRole('link', { name: 'LLM Agent with Secured Tool Gateway' }).first().click();
-  await expect(page).toHaveURL(/llm-agent-tool-gateway/);
-  expect(before).toBeGreaterThan(0);
+  const section = page.getByRole('region', { name: 'What I work with' });
+  const items = section.getByRole('listitem');
+  await expect(items).toHaveCount(15);
+  await expect(section.locator('a, button, [tabindex]')).toHaveCount(0);
+  const logos = await items.evaluateAll((all) =>
+    all.map((item) => {
+      const logo = item.firstElementChild!;
+      const { width, height } = logo.getBoundingClientRect();
+      const file = logo.getAttribute('src') ?? getComputedStyle(logo).maskImage.replace(/^url\("?|"?\)$/g, '');
+      return { file, size: `${width}x${height}`, clipped: item.scrollWidth > item.clientWidth, height: item.getBoundingClientRect().height };
+    }),
+  );
+  expect(new Set(logos.map((l) => l.file)).size).toBe(15);
+  expect(new Set(logos.map((l) => l.size))).toEqual(new Set(['32x32']));
+  expect(logos.filter((l) => l.clipped)).toEqual([]);
+  // Equal heights mean that every name fits on one line.
+  expect(new Set(logos.map((l) => l.height)).size).toBe(1);
+  for (const { file } of logos) expect((await request.get(file)).status(), file).toBe(200);
 });
 
-test('every technology logo loads', async ({ page, request }) => {
-  await page.goto('/');
-  const files = await page.locator('.tech').evaluateAll((all) => all.map((b) => b.querySelector('img')?.getAttribute('src') ?? getComputedStyle(b.querySelector('.tech-tint')!).maskImage.replace(/^url\("?|"?\)$/g, '')));
-  expect(files.length).toBe(16);
-  for (const file of files) expect((await request.get(file)).status(), file).toBe(200);
+test('Geist is the only typeface', async ({ page }) => {
+  for (const path of ['/', '/resume', '/projects/llm-agent-tool-gateway', '/no-such-page']) {
+    await page.goto(path);
+    const families = await page.evaluate(() => [...new Set([...document.querySelectorAll('body *')].map((e) => getComputedStyle(e).fontFamily.split(',')[0]!.replaceAll('"', '')))]);
+    expect(families.filter((f) => !/^Geist( Mono)?$/.test(f))).toEqual([]);
+    expect(await page.evaluate(() => document.fonts.ready.then(() => document.fonts.check('16px Geist')))).toBe(true);
+  }
 });
 
 for (const slug of projects) {

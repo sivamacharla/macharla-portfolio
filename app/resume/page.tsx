@@ -9,7 +9,7 @@ export default function ResumePage() {
   return (
     <div className="shell py-10 md:py-14">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <h1 className="display text-[clamp(2rem,4.5vw,3.25rem)]">Resume</h1>
+        <h1 className="page-title">Resume</h1>
         <p className="flex flex-wrap gap-3">
           <a href={site.resume} download className="button button-solid"><Download className="size-4" aria-hidden="true" />Download PDF</a>
           <a href={site.resume} target="_blank" rel="noopener" className="button"><ExternalLink className="size-4" aria-hidden="true" />Open in a new tab</a>
