@@ -28,7 +28,7 @@ All text lives in `content/`. No component has to change.
 | Name, introduction, contact details, education | `content/site.ts` |
 | Jobs | `content/experience.ts` |
 | Skills | `content/skills.ts` |
-| Technology overview at the top | `content/technologies.ts`, logos in `public/tech/` |
+| Technology logos at the top | `content/technologies.ts`, files in `public/tech/` |
 | Projects | `content/projects/` |
 | Resume PDF | `public/resume/Macharla-Vimjam-Resume.pdf` |
 
@@ -96,6 +96,6 @@ scripts/      site checker, recorder
 tests/        browser tests
 ```
 
-Colors and type are defined at the top of `app/globals.css`.
+Colors and type sizes are defined in `app/globals.css`. The fonts, Geist Sans and Geist Mono, are loaded in `app/layout.tsx`.
 
 Technology logos are from [Devicon](https://devicon.dev) (MIT) and [Simple Icons](https://simpleicons.org) (CC0). They belong to their owners and only name the tools I use.
