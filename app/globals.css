@@ -2,11 +2,11 @@
 
 @theme {
   --color-*: initial;
-  --color-paper: light-dark(#f4f5f6, #14161a);
-  --color-tint: light-dark(#e8eaed, #1d2026);
-  --color-ink: light-dark(#191c20, #e8eaed);
-  --color-muted: light-dark(#535b65, #a4abb5);
-  --color-line: light-dark(#cfd4d9, #323740);
+  --color-paper: light-dark(#ffffff, #131316);
+  --color-tint: light-dark(#f3f3f5, #1e1e23);
+  --color-ink: light-dark(#18181c, #ececef);
+  --color-muted: light-dark(#5a5a64, #a9a9b4);
+  --color-line: light-dark(#dcdce1, #34343c);
   --color-accent: light-dark(#8a2c56, #e78fb4);
   --color-transparent: transparent;
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
@@ -34,24 +34,24 @@
   .prose-text { font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.62; text-wrap: pretty; max-width: 40rem; }
   .link { text-decoration: underline; text-decoration-color: var(--color-line); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; transition: text-decoration-color 150ms; }
   .link:hover { text-decoration-color: var(--color-accent); }
-  .button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1.5px solid var(--color-ink); border-radius: var(--radius-sm); font-weight: 560; transition: background-color 150ms, color 150ms, border-color 150ms; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 0.95rem; border: 1.5px solid var(--color-ink); border-radius: var(--radius-sm); font-weight: 560; transition: background-color 150ms, color 150ms, border-color 150ms; }
   .button:hover { border-color: var(--color-accent); color: var(--color-accent); }
   .button-solid { background: var(--color-ink); color: var(--color-paper); }
   .button-solid:hover { background: var(--color-accent); color: var(--color-paper); }
   .button:disabled { opacity: 0.6; cursor: wait; }
   .field { width: 100%; padding: 0.65rem 0.8rem; background: transparent; border: 1.5px solid var(--color-muted); border-radius: var(--radius-sm); font: inherit; }
   .field[aria-invalid='true'] { border-color: var(--color-accent); }
+  .tech { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem; min-height: 4.1rem; padding: 0.4rem 0.15rem; border: 1px solid transparent; border-radius: var(--radius-sm); font-size: 0.8125rem; line-height: 1.15; cursor: pointer; transition: background-color 150ms, border-color 150ms; }
+  .tech:hover { background: var(--color-tint); }
+  .tech[aria-pressed='true'] { border-color: var(--color-accent); background: var(--color-tint); }
+  .tech-tint { display: block; background: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: contain; }
+  .details > summary { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; cursor: pointer; font-weight: 560; list-style: none; }
+  .details > summary::-webkit-details-marker { display: none; }
+  .details > summary:hover { color: var(--color-accent); }
+  .details > summary > svg { transition: transform 150ms; }
+  .details[open] > summary > svg { transform: rotate(90deg); }
   .shot { display: block; width: 100%; height: auto; border: 1px solid var(--color-line); border-radius: var(--radius-sm); }
 }
-
-/* The monogram draws itself once: two stems of the M, then the V between them. */
-.mark-draw path { stroke-dasharray: 1; stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .mark-draw path { animation: draw 700ms cubic-bezier(0.6, 0, 0.2, 1) backwards; }
-  .mark-draw path:nth-of-type(2) { animation-delay: 180ms; }
-  .mark-draw path:nth-of-type(3) { animation-delay: 620ms; }
-}
-@keyframes draw { from { stroke-dashoffset: 1; } }
 
 /* Following a citation marks the source it points to. */
 .source { border-left: 3px solid transparent; }

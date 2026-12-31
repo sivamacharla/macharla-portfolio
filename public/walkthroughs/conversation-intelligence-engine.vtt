@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.389 --> 00:00:03.662
+Signing in as an analyst. All conversations are synthetic.
+
+00:00:03.712 --> 00:00:07.538
+585 conversations are loaded and the newest 500 are analyzed.
+
+00:00:07.588 --> 00:00:10.976
+Trends are counted in SQL. Small groups are shown but not compared.
+
+00:00:11.026 --> 00:00:15.675
+One planted trend is found: slow connection is rising.
+
+00:00:15.725 --> 00:00:17.788
+Now a question about the conversations.
+
+00:00:17.838 --> 00:00:23.617
+Code writes the answer from the results. Every quote links to its transcript.
+
+00:00:23.667 --> 00:00:30.223
+The transcript, with the facts that were extracted from it and the quote behind each one.
+
+00:00:30.273 --> 00:00:34.393
+Agents can only propose an action. An approver decides.
+
+00:00:34.443 --> 00:00:41.658
+The proposal shows its reason, its evidence and an audit trail.
+
+00:00:41.708 --> 00:00:46.163
+Approved. A background worker runs it once, against a mock system.

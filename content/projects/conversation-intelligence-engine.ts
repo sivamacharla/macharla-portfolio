@@ -7,6 +7,23 @@ export const conversationIntelligenceEngine: Project = {
   slug: 'conversation-intelligence-engine',
   name: 'Conversation Intelligence Engine',
   summary: 'Turns customer conversations into facts, statistics and follow-up actions, where every fact carries an exact quote and code, not the model, writes each answer.',
+  pitch: 'Support teams have thousands of calls and no quick, trustworthy way to see what customers complain about.',
+  capabilities: [
+    'Extracts topics and facts, each with the exact customer quote behind it',
+    'Answers questions with counts from SQL, and says when the data is not enough',
+    'Lets agents propose follow-up actions that only a person can approve',
+  ],
+  stack: ['TypeScript', 'Fastify', 'React', 'PostgreSQL', 'Redis', 'Docker'],
+  brief: {
+    does: 'Reads customer conversations, extracts what they are about, and answers questions about them with numbers and quotes.',
+    built: 'The whole system: agent runtime, API, background workers, database, web app, evaluation and AWS setup.',
+    evidence: '1,658 automated tests passed in the final validation run. Of 48 unsupported chat statements, none was accepted.',
+    status: 'Runs locally on synthetic data. Keyword rules stand in for the language model, and their topic accuracy drops to 28.6% on conversations they were not written for.',
+  },
+  walkthrough: {
+    seconds: 46,
+    description: 'Opens an analyzed conversation with its quotes, looks at rising issues, asks for evidence of billing complaints, and approves an action that the worker then runs.',
+  },
   repository: 'https://github.com/sivamacharla/conversation-intelligence-engine',
   commit: 'f1142047f87e08d0b27cba2885b32d33aab04912',
   screenshots: [
@@ -22,7 +39,7 @@ export const conversationIntelligenceEngine: Project = {
     },
     {
       image: insights,
-      alt: 'The Insights page with date filters, counts of analysed conversations, and an explanation of which numbers are facts, verified claims or unverified estimates.',
+      alt: 'The Insights page with date filters, counts of analyzed conversations, and an explanation of which numbers are facts, verified claims or unverified estimates.',
       caption: 'The Insights page separates uploaded facts, verified claims and unverified estimates.',
     },
   ],
@@ -36,6 +53,25 @@ export const conversationIntelligenceEngine: Project = {
   ],
   architecture: {
     intro: 'A Fastify API and separate workers share PostgreSQL, which holds all state. Redis only carries “look at this job” messages, so losing it loses nothing.[^docs/ARCHITECTURE.md]',
+    diagram: {
+      description: 'The web app calls the API. The API and the worker share PostgreSQL, which holds all state. The worker takes wake-up messages from Redis. Both call the model provider.',
+      nodes: [
+        { id: 'web', at: [0, 0], label: 'Web app', detail: 'React', kind: 'code' },
+        { id: 'api', at: [1, 0], label: 'API', detail: 'Fastify', kind: 'code' },
+        { id: 'db', at: [2, 0], label: 'PostgreSQL', detail: 'All state and jobs', kind: 'store' },
+        { id: 'model', at: [1, 1], label: 'Model provider', detail: 'Mock, OpenAI, Bedrock', kind: 'model' },
+        { id: 'worker', at: [2, 1], label: 'Workers', detail: 'Agents and checks', kind: 'code' },
+        { id: 'redis', at: [3, 1], label: 'Redis', detail: 'Messages only', kind: 'store' },
+      ],
+      edges: [
+        { from: 'web', to: 'api' },
+        { from: 'api', to: 'db' },
+        { from: 'api', to: 'model', label: 'chat' },
+        { from: 'worker', to: 'db', label: 'leases, results' },
+        { from: 'worker', to: 'model', label: 'extract' },
+        { from: 'redis', to: 'worker', label: 'wake up' },
+      ],
+    },
     steps: [
       { title: 'Ingest and mask', kind: 'code', text: 'CSV and JSONL files are streamed, validated row by row and split into speaker turns. Emails, card numbers, phone numbers and similar data are replaced before anything is stored.[^packages/ingestion/src/redact.ts]' },
       { title: 'Discover topics', kind: 'model', text: 'A discovery agent reads a sample balanced by product, region and month, and proposes a list of topics.[^packages/agents/src/agents/discovery.ts]' },
@@ -77,6 +113,13 @@ export const conversationIntelligenceEngine: Project = {
       ],
     },
   ],
+  security: [
+    'Every table row belongs to an organization, and composite foreign keys make the database refuse a reference to another one.',
+    'Card numbers, emails, phone numbers and similar data are replaced before a transcript is stored.[^packages/ingestion/src/redact.ts] Names and street addresses are not.',
+    'The browser session is an httpOnly, same-site cookie, and every change also needs a header that other sites cannot send.[^apps/api/src/auth.ts]',
+    'Each unit of work has a lease in PostgreSQL. A worker that lost its lease can no longer write.[^packages/db/src/analysis/tasks.ts]',
+    'The production containers have a read-only file system, no shell and no Linux capabilities.[^docs/DEPLOYMENT.md]',
+  ],
   evaluation: {
     intro: 'These figures are from the final validation run on December 23, 2026, on synthetic data with the keyword rules in place of a model.[^docs/STATUS.md]',
     results: [
@@ -91,9 +134,13 @@ export const conversationIntelligenceEngine: Project = {
     ],
     notes: [
       'The last two rows show that the keyword rules do not generalize to conversations they were not written for. They say nothing about a language model. The quote and chat guarantees held on every set.',
-      'The largest benchmark stored and analysed 97,500 synthetic conversations on one laptop, with a mock model that answers instantly.[^docs/BENCHMARKS.md]',
+      'The largest benchmark stored and analyzed 97,500 synthetic conversations on one laptop, with a mock model that answers instantly.[^docs/BENCHMARKS.md]',
     ],
   },
+  deployment: [
+    'The full system runs from one Compose file, set up like production: HTTPS, password accounts, a restricted database role, health checks and separate migrations.[^docker-compose.prod.yml]',
+    'For AWS there are two Terraform shapes and a release workflow. They are tested against a simulated AWS and have never been applied, so I make no claim about how they behave there.[^docs/AWS.md]',
+  ],
   limitations: [
     'No real language model or transcription service has been called, so extraction quality with one is unknown.',
     'The evaluation labels were drafted by an AI assistant and have not been reviewed by people.',

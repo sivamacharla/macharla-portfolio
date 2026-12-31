@@ -3,9 +3,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { Diagram } from '@/components/diagram';
 import { GitHubIcon } from '@/components/icons';
 import { Pipeline } from '@/components/pipeline';
 import { RichText } from '@/components/rich-text';
+import { Walkthrough } from '@/components/walkthrough';
 import { findProject, projects } from '@/content/projects';
 import type { Screenshot } from '@/content/projects/types';
 import { citedFiles, fileUrl } from '@/lib/citations';
@@ -34,7 +36,9 @@ const sections = [
   ['architecture', 'Architecture'],
   ['contributions', 'What I built'],
   ['challenges', 'Hard parts'],
+  ['security', 'Security and reliability'],
   ['evaluation', 'Testing and evaluation'],
+  ['deployment', 'Deployment'],
   ['limitations', 'Where it falls short'],
   ['technologies', 'Technologies'],
   ['sources', 'Sources'],
@@ -50,10 +54,10 @@ function Part({ id, children }: { id: (typeof sections)[number][0]; children: Re
   );
 }
 
-function Figure({ shot, sizes, preload = false }: { shot: Screenshot; sizes: string; preload?: boolean }) {
+function Figure({ shot, sizes }: { shot: Screenshot; sizes: string }) {
   return (
     <figure>
-      <Image src={shot.image} alt={shot.alt} sizes={sizes} preload={preload} className="shot" />
+      <Image src={shot.image} alt={shot.alt} sizes={sizes} className="shot" />
       <figcaption className="mt-3 max-w-[44rem] text-[0.95rem] text-muted">{shot.caption}</figcaption>
     </figure>
   );
@@ -65,6 +69,7 @@ export default async function ProjectPage({ params }: Props) {
   const sources = citedFiles(project);
   const next = projects[(projects.indexOf(project) + 1) % projects.length]!;
   const [cover, ...gallery] = project.screenshots;
+  const coverImage = <Image src={cover.image} alt={cover.alt} sizes="(min-width: 1248px) 1152px, 100vw" preload className="shot" />;
   const rich = (text: string) => <RichText text={text} sources={sources} />;
   const paragraphs = (texts: string[]) => <div className="space-y-5">{texts.map((t) => <p key={t} className="prose-text">{rich(t)}</p>)}</div>;
   const list = (texts: string[]) => <ul className="prose-text list-disc space-y-3 pl-5 marker:text-muted">{texts.map((t) => <li key={t}>{rich(t)}</li>)}</ul>;
@@ -73,14 +78,31 @@ export default async function ProjectPage({ params }: Props) {
     <article className="shell pt-10 pb-16 md:pt-14">
       <header>
         <p><Link href="/#projects" className="link">All projects</Link></p>
-        <h1 className="display mt-6 max-w-[62rem] text-[clamp(2.3rem,6vw,4.75rem)] leading-[1.02]">{project.name}</h1>
-        <p className="mt-6 max-w-[44rem] font-serif text-[1.3rem] leading-normal text-pretty md:text-2xl">{project.summary}</p>
-        <p className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a href={project.repository} className="button button-solid"><GitHubIcon className="size-4.5" />View the repository</a>
-          {project.liveDemo ? <a href={project.liveDemo} className="button">Open the live demo</a> : <span className="text-muted">No public demo. The README explains how to run it locally.</span>}
+        <h1 className="display mt-4 max-w-[62rem] text-[clamp(2rem,4.8vw,3.6rem)] leading-[1.05]">{project.name}</h1>
+        <p className="mt-5 max-w-[44rem] font-serif text-[1.2rem] leading-normal text-pretty md:text-[1.35rem]">{project.summary}</p>
+        <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          {project.liveDemo ? <a href={project.liveDemo.url} className="button button-solid">Open the live demo</a> : null}
+          <a href={project.repository} className={project.liveDemo ? 'button' : 'button button-solid'}><GitHubIcon className="size-4.5" />View the repository</a>
+          {project.liveDemo ? null : <span className="text-muted">No live demo yet</span>}
         </p>
       </header>
-      <div className="my-12 md:my-16"><Figure shot={cover} sizes="(min-width: 1248px) 1152px, 100vw" preload /></div>
+      <section aria-labelledby="brief" className="mt-10 bg-tint p-5 md:p-7">
+        <h2 id="brief" className="mb-4 text-lg font-semibold">In 30 seconds</h2>
+        <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
+          {([['What it does', project.brief.does], ['What I built', project.brief.built], ['Evidence', project.brief.evidence], ['Status', project.brief.status]] as const).map(([label, text]) => (
+            <div key={label}>
+              <dt className="text-sm text-muted">{label}</dt>
+              <dd className="mt-1 text-pretty">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <div className="my-10 md:my-14">
+        <figure>
+          {project.walkthrough ? <Walkthrough slug={project.slug} name={project.name} {...project.walkthrough}>{coverImage}</Walkthrough> : coverImage}
+          <figcaption className="mt-3 max-w-[44rem] text-[0.95rem] text-muted">{cover.caption}{project.walkthrough ? ` Recording: ${project.walkthrough.description}` : ''}</figcaption>
+        </figure>
+      </div>
 
       <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-14">
         <nav aria-label="On this page" className="mb-12 lg:sticky lg:top-24 lg:mb-0 lg:self-start">
@@ -93,6 +115,8 @@ export default async function ProjectPage({ params }: Props) {
           <Part id="problem">{paragraphs(project.problem)}</Part>
           <Part id="architecture">
             <p className="prose-text">{rich(project.architecture.intro)}</p>
+            <Diagram data={project.architecture.diagram} id={project.slug} />
+            <h3 className="mt-12 text-xl font-semibold">Step by step</h3>
             <Pipeline steps={project.architecture.steps} sources={sources} />
           </Part>
           {gallery.length ? (
@@ -111,6 +135,7 @@ export default async function ProjectPage({ params }: Props) {
               ))}
             </div>
           </Part>
+          <Part id="security">{list(project.security)}</Part>
           <Part id="evaluation">
             <p className="prose-text">{rich(project.evaluation.intro)}</p>
             <dl className="my-8 max-w-[46rem]">
@@ -122,6 +147,16 @@ export default async function ProjectPage({ params }: Props) {
               ))}
             </dl>
             {paragraphs(project.evaluation.notes)}
+          </Part>
+          <Part id="deployment">
+            {paragraphs(project.deployment)}
+            <p className="prose-text mt-5">
+              {project.liveDemo ? (
+                <>The <a href={project.liveDemo.url} className="link">live demo</a> runs commit <code className="text-[0.88em]">{project.liveDemo.commit.slice(0, 7)}</code> on Render’s free plan. I last checked it from outside on {project.liveDemo.checked}.</>
+              ) : (
+                'There is no public deployment yet. A version in a single container, made for a free host, passes its checks on my computer with 512 MB of memory and a tenth of a processor.'
+              )}
+            </p>
           </Part>
           <Part id="limitations">{list(project.limitations)}</Part>
           <Part id="technologies">

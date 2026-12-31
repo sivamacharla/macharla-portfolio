@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.523 --> 00:00:04.756
+Four documents of a fictional company are loaded. No language model is running.
+
+00:00:04.806 --> 00:00:09.397
+Each sentence of the answer cites a numbered source.
+
+00:00:09.447 --> 00:00:16.241
+One click opens the retrieved passages, with their scores.
+
+00:00:16.291 --> 00:00:18.509
+This question has no answer in the documents.
+
+00:00:18.559 --> 00:00:23.023
+The app says that it does not know, instead of guessing.

@@ -12,7 +12,7 @@ const sourceSerif = Source_Serif_4({ subsets: ['latin'], variable: '--font-sourc
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${site.name} | AI Engineer & Software Engineer`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} | ${site.title}`, template: `%s | ${site.name}` },
   description: site.description,
   authors: [{ name: site.name, url: siteUrl }],
   creator: site.name,
@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f5f6' },
-    { media: '(prefers-color-scheme: dark)', color: '#14161a' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#131316' },
   ],
 };
 

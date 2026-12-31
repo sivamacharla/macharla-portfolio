@@ -4,6 +4,8 @@ export interface Role {
   title: string;
   /** Shown as written; `start` and `end` are the machine-readable versions. */
   dates: { label: string; start: string; end?: string };
+  /** Two sentences at most, always visible. The rest opens on request. */
+  summary: string;
   responsibilities: string[];
   contributions: string[];
   results: { figure: string; text: string }[];
@@ -15,6 +17,7 @@ export const experience: Role[] = [
     company: 'Worldpay',
     title: 'Gen AI Engineer',
     dates: { label: 'Feb 2026 – Present', start: '2026-02' },
+    summary: 'I build AI services and LangGraph agents for payment operations. They analyze cases and classify exceptions, and they can act only through approved, permission-checked APIs.',
     responsibilities: [
       'Design, develop and deploy Python/FastAPI services that connect OpenAI GPT models to secured enterprise REST APIs. They cover payment-case analysis, exception classification, operational summaries and structured responses.',
       'Build the APIs and React/TypeScript workflows for payment operations and case management on PostgreSQL.',
@@ -39,6 +42,7 @@ export const experience: Role[] = [
     company: 'Bluepine Software',
     title: 'Generative AI Full Stack Engineer',
     dates: { label: 'Jul 2025 – Dec 2025', start: '2025-07', end: '2025-12' },
+    summary: 'I built document search and question answering for enterprise users, from ingesting PDF and Office files to the React interface that shows the sources.',
     responsibilities: [
       'Built document Q&A, summarization and classification services in Python/FastAPI, including conversation context and response validation.',
       'Built the React/TypeScript interfaces for enterprise search, document Q&A, generated summaries, source references, user feedback and case management.',
@@ -61,6 +65,7 @@ export const experience: Role[] = [
     company: 'mTouch Labs',
     title: 'Software Engineer',
     dates: { label: 'Mar 2020 – Dec 2023', start: '2020-03', end: '2023-12' },
+    summary: 'I developed Python services and React applications for enterprise workflows, reporting and transaction processing, connected through Kafka.',
     responsibilities: [
       'Developed Python backend services and REST APIs for enterprise workflows and transaction processing, on PostgreSQL and Oracle data sources.',
       'Built React/TypeScript applications for operational reporting, search and case management.',
